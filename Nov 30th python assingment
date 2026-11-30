@@ -1,0 +1,900 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyN9oQ5vIKjZwLUT0ngGC0PE",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/Eathesham412/python-and-data-analytics-internship/blob/main/Nov%2030th%20python%20assingment\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [],
+      "metadata": {
+        "id": "vVDIY42KOt4N"
+      }
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 31,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "zJHMTS2SLqxT",
+        "outputId": "aee74472-ced8-4b3a-b10d-5bbbc5284dfc"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "['is', 'python']\n"
+          ]
+        }
+      ],
+      "source": [
+        "from collections import Counter\n",
+        "import string\n",
+        "\n",
+        "def top_k_words(text, k):\n",
+        "    text = text.lower()\n",
+        "\n",
+        "    for ch in string.punctuation:\n",
+        "        text = text.replace(ch, \"\")\n",
+        "\n",
+        "    words = text.split()\n",
+        "    count = Counter(words)\n",
+        "\n",
+        "    result = sorted(count, key=lambda x: (-count[x], x))\n",
+        "    return result[:k]\n",
+        "\n",
+        "text = \"Python is easy. Python is interesting.\"\n",
+        "print(top_k_words(text, 2))"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "2nd program"
+      ],
+      "metadata": {
+        "id": "_RYgGJbWL3FM"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "def flatten_dict(d, parent_key=\"\", sep=\".\"):\n",
+        "    result = {}\n",
+        "\n",
+        "    for key, value in d.items():\n",
+        "        new_key = parent_key + sep + key if parent_key else key\n",
+        "\n",
+        "        if isinstance(value, dict):\n",
+        "            result.update(flatten_dict(value, new_key, sep))\n",
+        "        else:\n",
+        "            result[new_key] = value\n",
+        "\n",
+        "    return result\n",
+        "\n",
+        "data = {\"a\": 1, \"b\": {\"c\": 2, \"d\": {\"e\": 3}}}\n",
+        "\n",
+        "print(flatten_dict(data))"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "b07Z0EyCL6hO",
+        "outputId": "28a749b5-587d-4b70-8339-95bdb25959fa"
+      },
+      "execution_count": 32,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "{'a': 1, 'b.c': 2, 'b.d.e': 3}\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "3rd Program"
+      ],
+      "metadata": {
+        "id": "Dgk_OyEQMAdh"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "def chunk_list(data, size):\n",
+        "    for i in range(0, len(data), size):\n",
+        "        yield data[i:i + size]\n",
+        "\n",
+        "numbers = [1, 2, 3, 4, 5, 6, 7, 8]\n",
+        "\n",
+        "for chunk in chunk_list(numbers, 3):\n",
+        "    print(chunk)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "y9wqIstaMC_a",
+        "outputId": "81af0e57-8c23-4af3-bd87-ec2c784d6922"
+      },
+      "execution_count": 33,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "[1, 2, 3]\n",
+            "[4, 5, 6]\n",
+            "[7, 8]\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "4th Program"
+      ],
+      "metadata": {
+        "id": "T-NgKbI1ME8T"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "from collections import Counter\n",
+        "\n",
+        "def summarize_logs(logs):\n",
+        "    levels = []\n",
+        "    errors = []\n",
+        "\n",
+        "    for log in logs:\n",
+        "        parts = log.split(\" | \")\n",
+        "        timestamp = parts[0]\n",
+        "        level = parts[1]\n",
+        "\n",
+        "        levels.append(level)\n",
+        "\n",
+        "        if level == \"ERROR\":\n",
+        "            errors.append(timestamp)\n",
+        "\n",
+        "    return dict(Counter(levels)), errors\n",
+        "\n",
+        "logs = [\n",
+        "    \"2026-11-30 10:15:02 | ERROR | Database timeout\",\n",
+        "    \"2026-11-30 10:16:02 | INFO | Server started\",\n",
+        "    \"2026-11-30 10:17:02 | WARNING | Low memory\"\n",
+        "]\n",
+        "\n",
+        "print(summarize_logs(logs))"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "dVuDdls-MKl3",
+        "outputId": "0b085df8-f7a8-4ca3-be2d-3e84a8590fb7"
+      },
+      "execution_count": 34,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "({'ERROR': 1, 'INFO': 1, 'WARNING': 1}, ['2026-11-30 10:15:02'])\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "5th Program"
+      ],
+      "metadata": {
+        "id": "TyxIokHYMTW7"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import time\n",
+        "\n",
+        "def measure_time(func):\n",
+        "    def wrapper():\n",
+        "        start = time.time()\n",
+        "        func()\n",
+        "        end = time.time()\n",
+        "\n",
+        "        print(\"Execution time:\", (end - start) * 1000, \"ms\")\n",
+        "\n",
+        "    return wrapper\n",
+        "\n",
+        "@measure_time\n",
+        "def sum_squares():\n",
+        "    total = sum(i * i for i in range(1, 1000001))\n",
+        "    print(\"Sum:\", total)\n",
+        "\n",
+        "sum_squares()"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "CtJsUhMaMVfK",
+        "outputId": "745c6926-0dd8-4d99-ab73-65c849c8d4d1"
+      },
+      "execution_count": 35,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Sum: 333333833333500000\n",
+            "Execution time: 120.72253227233887 ms\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "PART II – Object-Oriented Programming (OOP)\n",
+        "6. Bank Account with Validation"
+      ],
+      "metadata": {
+        "id": "TqzYlInFMb7d"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "class BankAccount:\n",
+        "    def __init__(self, balance):\n",
+        "        self.__balance = balance\n",
+        "        self.__transactions = []\n",
+        "\n",
+        "    def deposit(self, amount):\n",
+        "        if amount <= 0:\n",
+        "            raise ValueError(\"Invalid amount\")\n",
+        "\n",
+        "        self.__balance += amount\n",
+        "        self.__transactions.append(amount)\n",
+        "\n",
+        "    def withdraw(self, amount):\n",
+        "        if amount <= 0 or amount > self.__balance:\n",
+        "            raise ValueError(\"Invalid withdrawal\")\n",
+        "\n",
+        "        self.__balance -= amount\n",
+        "        self.__transactions.append(-amount)\n",
+        "\n",
+        "    @property\n",
+        "    def balance(self):\n",
+        "        return self.__balance\n",
+        "\n",
+        "account = BankAccount(1000)\n",
+        "account.deposit(500)\n",
+        "account.withdraw(200)\n",
+        "\n",
+        "print(\"Balance:\", account.balance)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "jJ7jVco3MbRS",
+        "outputId": "fa605091-2d67-4e8d-bd1b-8417995ffe55"
+      },
+      "execution_count": 36,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Balance: 1300\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "7. Inheritance & Method Overriding"
+      ],
+      "metadata": {
+        "id": "px_jKnS_MnlN"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "class Employee:\n",
+        "    def __init__(self, name, base_salary):\n",
+        "        self.name = name\n",
+        "        self.base_salary = base_salary\n",
+        "\n",
+        "    def calculate_pay(self):\n",
+        "        return self.base_salary\n",
+        "\n",
+        "\n",
+        "class FullTimeEmployee(Employee):\n",
+        "    def __init__(self, name, base_salary, bonus):\n",
+        "        super().__init__(name, base_salary)\n",
+        "        self.bonus = bonus\n",
+        "\n",
+        "    def calculate_pay(self):\n",
+        "        return self.base_salary + self.bonus\n",
+        "\n",
+        "\n",
+        "class ContractEmployee(Employee):\n",
+        "    def __init__(self, name, hourly_rate, hours_worked):\n",
+        "        super().__init__(name, 0)\n",
+        "        self.hourly_rate = hourly_rate\n",
+        "        self.hours_worked = hours_worked\n",
+        "\n",
+        "    def calculate_pay(self):\n",
+        "        return self.hourly_rate * self.hours_worked\n",
+        "\n",
+        "\n",
+        "employees = [\n",
+        "    FullTimeEmployee(\"Rahul\", 30000, 5000),\n",
+        "    ContractEmployee(\"Amit\", 200, 100)\n",
+        "]\n",
+        "\n",
+        "for emp in employees:\n",
+        "    print(emp.name, emp.calculate_pay())"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "XvAS7XiSMXja",
+        "outputId": "940e98f8-a80a-4596-89fe-c5ac45130ef2"
+      },
+      "execution_count": 37,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Rahul 35000\n",
+            "Amit 20000\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "8. Operator Overloading (Vector2D"
+      ],
+      "metadata": {
+        "id": "8-ptxz8LMwuP"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "class Vector2D:\n",
+        "    def __init__(self, x, y):\n",
+        "        self.x = x\n",
+        "        self.y = y\n",
+        "\n",
+        "    def __add__(self, other):\n",
+        "        return Vector2D(self.x + other.x, self.y + other.y)\n",
+        "\n",
+        "    def __sub__(self, other):\n",
+        "        return Vector2D(self.x - other.x, self.y - other.y)\n",
+        "\n",
+        "    def __eq__(self, other):\n",
+        "        return self.x == other.x and self.y == other.y\n",
+        "\n",
+        "    def __repr__(self):\n",
+        "        return f\"Vector2D({self.x}, {self.y})\"\n",
+        "\n",
+        "\n",
+        "v1 = Vector2D(2, 3)\n",
+        "v2 = Vector2D(4, 5)\n",
+        "\n",
+        "print(v1 + v2)\n",
+        "print(v1 - v2)\n",
+        "print(v1 == v2)"
+      ],
+      "metadata": {
+        "id": "-Th0xRkkMMd3",
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "outputId": "def603eb-32a6-4565-cbe5-d6603cfdc360"
+      },
+      "execution_count": 38,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Vector2D(6, 8)\n",
+            "Vector2D(-2, -2)\n",
+            "False\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "9. Class & Static Methods (Student Tracker)"
+      ],
+      "metadata": {
+        "id": "tDBt5IbnNDIH"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "class Student:\n",
+        "    total_students = 0\n",
+        "\n",
+        "    def __init__(self, name, roll_no, marks):\n",
+        "        self.name = name\n",
+        "        self.roll_no = roll_no\n",
+        "        self.marks = marks\n",
+        "        Student.total_students += 1\n",
+        "\n",
+        "    @classmethod\n",
+        "    def from_string(cls, data_str):\n",
+        "        name, roll_no, marks = data_str.split(\",\")\n",
+        "        return cls(name, roll_no, int(marks))\n",
+        "\n",
+        "    @staticmethod\n",
+        "    def is_passing(marks):\n",
+        "        return marks >= 40\n",
+        "\n",
+        "\n",
+        "s1 = Student.from_string(\"Rahul,101,75\")\n",
+        "\n",
+        "print(s1.name)\n",
+        "print(s1.roll_no)\n",
+        "print(s1.marks)\n",
+        "print(Student.is_passing(s1.marks))\n",
+        "print(\"Total students:\", Student.total_students)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "xXmEdCo3NGV5",
+        "outputId": "c8e20670-7456-4b67-b22f-a7240ed66d12"
+      },
+      "execution_count": 39,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Rahul\n",
+            "101\n",
+            "75\n",
+            "True\n",
+            "Total students: 1\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "10. Composition (Library & Book)"
+      ],
+      "metadata": {
+        "id": "lmEAa9w7NI5N"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "class Book:\n",
+        "    def __init__(self, title, author, isbn):\n",
+        "        self.title = title\n",
+        "        self.author = author\n",
+        "        self.isbn = isbn\n",
+        "        self.is_available = True\n",
+        "\n",
+        "\n",
+        "class Library:\n",
+        "    def __init__(self):\n",
+        "        self.books = []\n",
+        "\n",
+        "    def add_book(self, book):\n",
+        "        self.books.append(book)\n",
+        "\n",
+        "    def borrow_book(self, isbn):\n",
+        "        for book in self.books:\n",
+        "            if book.isbn == isbn and book.is_available:\n",
+        "                book.is_available = False\n",
+        "                print(\"Book borrowed\")\n",
+        "                return\n",
+        "        print(\"Book not available\")\n",
+        "\n",
+        "    def return_book(self, isbn):\n",
+        "        for book in self.books:\n",
+        "            if book.isbn == isbn:\n",
+        "                book.is_available = True\n",
+        "                print(\"Book returned\")\n",
+        "                return\n",
+        "\n",
+        "    def search_by_author(self, author):\n",
+        "        for book in self.books:\n",
+        "            if book.author == author:\n",
+        "                print(book.title)\n",
+        "\n",
+        "\n",
+        "library = Library()\n",
+        "\n",
+        "b1 = Book(\"Python Basics\", \"John\", \"101\")\n",
+        "library.add_book(b1)\n",
+        "\n",
+        "library.borrow_book(\"101\")\n",
+        "library.return_book(\"101\")\n",
+        "library.search_by_author(\"John\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "wss4AGc6NMXq",
+        "outputId": "91286cec-cf89-4bb4-8f4b-a321dc562b46"
+      },
+      "execution_count": 40,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Book borrowed\n",
+            "Book returned\n",
+            "Python Basics\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "PART III – NumPy\n",
+        "11. Conditional Grading with np.select"
+      ],
+      "metadata": {
+        "id": "oebtOkMbNSOe"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import numpy as np\n",
+        "\n",
+        "scores = np.random.randint(0, 101, 20)\n",
+        "\n",
+        "conditions = [\n",
+        "    scores >= 85,\n",
+        "    (scores >= 70) & (scores < 85),\n",
+        "    (scores >= 50) & (scores < 70),\n",
+        "    scores < 50\n",
+        "]\n",
+        "\n",
+        "grades = np.array([\"A\", \"B\", \"C\", \"F\"])\n",
+        "\n",
+        "result = np.select(conditions, grades, default=\"F\")\n",
+        "\n",
+        "print(\"Scores:\", scores)\n",
+        "print(\"Grades:\", result)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "shjmuwdyQ6Ww",
+        "outputId": "b5e0ecca-8a18-4960-a36f-6396d4e506a3"
+      },
+      "execution_count": 41,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Scores: [ 82  81  31  85 100  85  15  27  72  38  72  69  88  14  22  13  53  13\n",
+            "  46  15]\n",
+            "Grades: ['B' 'B' 'F' 'A' 'A' 'A' 'F' 'F' 'B' 'F' 'B' 'C' 'A' 'F' 'F' 'F' 'C' 'F'\n",
+            " 'F' 'F']\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "12. Row-Wise Z-Score Normalization"
+      ],
+      "metadata": {
+        "id": "KKB-xWyzNV-J"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import numpy as np\n",
+        "\n",
+        "arr = np.random.rand(6, 4)\n",
+        "\n",
+        "mean = np.mean(arr, axis=1, keepdims=True)\n",
+        "std = np.std(arr, axis=1, keepdims=True)\n",
+        "\n",
+        "normalized = (arr - mean) / std\n",
+        "\n",
+        "print(\"Original Array:\")\n",
+        "print(arr)\n",
+        "\n",
+        "print(\"Normalized Array:\")\n",
+        "print(normalized)\n",
+        "\n",
+        "print(\"Row Mean:\")\n",
+        "print(np.mean(normalized, axis=1))\n",
+        "\n",
+        "print(\"Row Standard Deviation:\")\n",
+        "print(np.std(normalized, axis=1))"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "Y9ltIgYBNZst",
+        "outputId": "6b9a4dc0-1f8c-4604-be5e-85e9ca2066d1"
+      },
+      "execution_count": 42,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Original Array:\n",
+            "[[0.26917574 0.5556048  0.84548608 0.64218184]\n",
+            " [0.08074285 0.41579831 0.08186022 0.51495592]\n",
+            " [0.21335116 0.1715947  0.56468333 0.51096282]\n",
+            " [0.53966151 0.50509469 0.88982572 0.02305598]\n",
+            " [0.95229292 0.09593985 0.38676889 0.41626457]\n",
+            " [0.79104258 0.53298704 0.47539548 0.64867879]]\n",
+            "Normalized Array:\n",
+            "[[-1.49181088 -0.1086847   1.29111176  0.30938382]\n",
+            " [-0.98660198  0.72976577 -0.98087808  1.23771428]\n",
+            " [-0.87068092 -1.11018893  1.14450078  0.83636908]\n",
+            " [ 0.1629127   0.05085009  1.29811441 -1.51187721]\n",
+            " [ 1.58362651 -1.18697393 -0.2460407  -0.15061189]\n",
+            " [ 1.48275317 -0.65466121 -1.13167875  0.30358679]]\n",
+            "Row Mean:\n",
+            "[ 2.77555756e-17  0.00000000e+00 -1.66533454e-16 -5.55111512e-17\n",
+            "  1.80411242e-16  2.35922393e-16]\n",
+            "Row Standard Deviation:\n",
+            "[1. 1. 1. 1. 1. 1.]\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "13. Missing Value Imputation by Column Mean"
+      ],
+      "metadata": {
+        "id": "nPfi5VclNcLF"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import numpy as np\n",
+        "\n",
+        "arr = np.random.rand(5, 5)\n",
+        "\n",
+        "positions = np.random.choice(25, 4, replace=False)\n",
+        "arr.flat[positions] = np.nan\n",
+        "\n",
+        "print(\"Original Array:\")\n",
+        "print(arr)\n",
+        "\n",
+        "mean = np.nanmean(arr, axis=0)\n",
+        "\n",
+        "rows, cols = np.where(np.isnan(arr))\n",
+        "arr[rows, cols] = mean[cols]\n",
+        "\n",
+        "print(\"Updated Array:\")\n",
+        "print(arr)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "m1JjOMNgNfkV",
+        "outputId": "cee6dadb-3560-441f-e78c-d9d3b8473ec1"
+      },
+      "execution_count": 43,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Original Array:\n",
+            "[[0.43930212 0.74213587        nan        nan 0.48036998]\n",
+            " [0.1961929  0.87389034        nan        nan 0.54905531]\n",
+            " [0.37792057 0.02764156 0.70152136 0.46768558 0.775352  ]\n",
+            " [0.90120414 0.82761899 0.8328016  0.99363241 0.98106949]\n",
+            " [0.39242686 0.97196062 0.84511788 0.40074726 0.25653348]]\n",
+            "Updated Array:\n",
+            "[[0.43930212 0.74213587 0.79314694 0.62068842 0.48036998]\n",
+            " [0.1961929  0.87389034 0.79314694 0.62068842 0.54905531]\n",
+            " [0.37792057 0.02764156 0.70152136 0.46768558 0.775352  ]\n",
+            " [0.90120414 0.82761899 0.8328016  0.99363241 0.98106949]\n",
+            " [0.39242686 0.97196062 0.84511788 0.40074726 0.25653348]]\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "14. Euclidean Distance Matrix (Broadcasting)"
+      ],
+      "metadata": {
+        "id": "PXk0Awk2QDWr"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import numpy as np\n",
+        "\n",
+        "A = np.array([\n",
+        "    [1, 2],\n",
+        "    [3, 4],\n",
+        "    [5, 6],\n",
+        "    [7, 8]\n",
+        "])\n",
+        "\n",
+        "B = np.array([\n",
+        "    [2, 3],\n",
+        "    [4, 5],\n",
+        "    [6, 7]\n",
+        "])\n",
+        "\n",
+        "distance = np.sqrt(np.sum((A[:, np.newaxis] - B) ** 2, axis=2))\n",
+        "\n",
+        "print(\"Distance Matrix:\")\n",
+        "print(distance)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "0zbn2Z9NNl7M",
+        "outputId": "114d2260-363a-45e1-e955-0861b6b7a847"
+      },
+      "execution_count": 44,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Distance Matrix:\n",
+            "[[1.41421356 4.24264069 7.07106781]\n",
+            " [1.41421356 1.41421356 4.24264069]\n",
+            " [4.24264069 1.41421356 1.41421356]\n",
+            " [7.07106781 4.24264069 1.41421356]]\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "15. Solving Linear Equations & Eigenvalues"
+      ],
+      "metadata": {
+        "id": "FvSlYWndNodu"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import numpy as np\n",
+        "\n",
+        "A = np.array([\n",
+        "    [3, 2, -1],\n",
+        "    [2, -2, 4],\n",
+        "    [-1, 0.5, -1]\n",
+        "])\n",
+        "\n",
+        "b = np.array([1, -2, 0])\n",
+        "\n",
+        "x = np.linalg.solve(A, b)\n",
+        "\n",
+        "print(\"Solution:\")\n",
+        "print(x)\n",
+        "\n",
+        "print(\"Verification:\")\n",
+        "print(np.allclose(A @ x, b))\n",
+        "\n",
+        "values, vectors = np.linalg.eig(A)\n",
+        "\n",
+        "print(\"Eigenvalues:\")\n",
+        "print(values)\n",
+        "\n",
+        "print(\"Eigenvectors:\")\n",
+        "print(vectors)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "syYdRAXDNrrw",
+        "outputId": "aac1d900-f020-4fe6-f262-b11493ba281f"
+      },
+      "execution_count": 45,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Solution:\n",
+            "[ 1. -2. -2.]\n",
+            "Verification:\n",
+            "True\n",
+            "Eigenvalues:\n",
+            "[ 3.62952412 -3.84451968  0.21499555]\n",
+            "Eigenvectors:\n",
+            "[[-0.96012493 -0.30609463 -0.32881538]\n",
+            " [-0.20984705  0.91344955  0.74686892]\n",
+            " [ 0.18472771 -0.2681716   0.57798552]]\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [],
+      "metadata": {
+        "id": "Tnjb817eNwSY"
+      },
+      "execution_count": 45,
+      "outputs": []
+    }
+  ]
+}
